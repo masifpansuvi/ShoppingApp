@@ -19,3 +19,13 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+subprojects { subproject ->
+    if (subproject.name == "react-native-screens") {
+        subproject.afterEvaluate {
+            subproject.android.defaultConfig.externalNativeBuild.cmake.arguments.add(
+                "-DCMAKE_CXX_STANDARD_LIBRARIES=-lc++_shared -latomic -lm"
+            )
+        }
+    }
+}
